@@ -7,6 +7,7 @@
     <style>
         @media print {
             .no-print { display: none; }
+            details:not([open]) { display: none; }
             body { margin: 0.4in; }
             h1 { font-size: 20px; margin-bottom: 15px; padding-bottom: 8px; }
             h2 { font-size: 16px; padding: 6px 10px; margin-top: 15px; margin-bottom: 10px; }
@@ -298,19 +299,19 @@
         <div class="checklist-section">
             <h3>Review Child ShareVision Profile</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-review-profile" data-key="s1-review-profile">
                 <div class="checkbox-text">General profile page</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-review-intake" data-key="s1-review-intake">
                 <div class="checkbox-text">Intake notes (including the COPM)</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-review-partners" data-key="s1-review-partners">
                 <div class="checkbox-text">Community Partners and Programs</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-review-progdocs" data-key="s1-review-progdocs">
                 <div class="checkbox-text">Program documentation (check for consent forms)</div>
             </div>
         </div>
@@ -318,93 +319,131 @@
         <div id="homeSafetyPre1" class="home-safety-section" style="display: none;">
             <h3>🏠 Home-Based Safety Checklist - Pre-Session</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-home-previsit" data-key="s1-home-previsit">
                 <div class="checkbox-text">Review pre-visit safety checklist (completed by supervisor)</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-home-onsite" data-key="s1-home-onsite">
                 <div class="checkbox-text">If NOT the first home visit overall: Also review on-site safety checklist</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-home-riskplan" data-key="s1-home-riskplan">
                 <div class="checkbox-text">If risks identified: Review risk description and safety plan</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-home-signoff" data-key="s1-home-signoff">
                 <div class="checkbox-text">If risks identified: Add comment to safety checklist to sign off</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-home-questions" data-key="s1-home-questions">
                 <div class="checkbox-text">If questions about risks/safety plan: Connect with zone supervisor</div>
             </div>
         </div>
 
         <div id="virtualPre1" class="virtual-section" style="display: none;">
-            <h3>💻 Virtual Session - Contact & Scheduling</h3>
+            <h3>💻 Virtual Session (Microsoft Teams) - Contact & Scheduling</h3>
             <p style="margin: 5px 0 10px 0; font-size: 13px;"><em>Timeline: Up to 2 days prior (or same-day if not early morning)</em></p>
+
+            <div class="info-box no-print">
+                <strong>Virtual sessions are held on Microsoft Teams (Zoom is no longer used).</strong>
+                <ul style="margin: 5px 0; padding-left: 20px;">
+                    <li>A child's virtual sessions all use one <strong>Teams Virtual Meeting Room</strong>: a single link for the whole program. There is no new link to create for each session.</li>
+                    <li><strong>Virtual family:</strong> the zone supervisor creates the room and adds the link as an announcement on the child's ShareVision profile and in the calendar events for the OT/SLP sessions.</li>
+                    <li><strong>Non-virtual family:</strong> the Parent Coach creates the room (for S6 and S19, if applicable), so there may be no room yet when one of your sessions is switched to virtual (e.g., illness, inclement weather).</li>
+                    <li>Once a room exists, a rescheduled, added or switched-to-virtual session uses the same link.</li>
+                </ul>
+            </div>
             
             <p style="margin: 10px 0 5px 0; font-weight: bold;">Session 1 Overall OR First Virtual Session:</p>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Send email to family at least 2 days ahead with Zoom link</div>
+                <input type="checkbox" class="checkbox" name="s1-virtual-link" data-key="s1-virtual-link">
+                <div class="checkbox-text">Find the family's Teams Virtual Meeting Room link (announcement on the child's ShareVision profile)
+                    <div style="margin-left: 0; margin-top: 5px; font-size: 12px; color: #555;">
+                        <em>The calendar event for the session should show the same link. If it shows a different Teams link (one can be added to an event automatically), use the ShareVision link. If no link has been posted: connect with zone supervisor</em>
+                    </div>
+                </div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Attach 3 handouts: "Preparing the environment," "QSNS-How to use Zoom," "Toys for QS"</div>
+                <input type="checkbox" class="checkbox" name="s1-virtual-coorganizer" data-key="s1-virtual-coorganizer">
+                <div class="checkbox-text">Confirm you have been added as a co-organizer of the room (if not: ask the person who created it; for a virtual family, the zone supervisor)</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Offer option for up to 30-minute phone call before Zoom session (use template below)
+                <input type="checkbox" class="checkbox" name="s1-virtual-handoutsready" data-key="s1-virtual-handoutsready">
+                <div class="checkbox-text">Ensure handouts are ready to attach</div>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" class="checkbox" name="s1-virtual-email" data-key="s1-virtual-email">
+                <div class="checkbox-text">Send email to family at least 2 days ahead with the Teams Virtual Meeting Room link</div>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" class="checkbox" name="s1-virtual-handouts" data-key="s1-virtual-handouts">
+                <div class="checkbox-text">Attach 3 handouts: "Preparing the environment," "How to Use Microsoft Teams," "Toys for QS"
+                    <div style="margin-left: 0; margin-top: 5px; font-size: 12px; color: #555;">
+                        <em>If you plan to observe a snack or meal: also attach "Setting up a Meal or Snack"</em>
+                    </div>
+                </div>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" class="checkbox" name="s1-virtual-offercall" data-key="s1-virtual-offercall">
+                <div class="checkbox-text">Offer option for up to 30-minute phone call before the Teams session (use template below)
                     <div style="margin-left: 0; margin-top: 5px; font-size: 12px; color: #555;">
                         <em>Note: If phone call conducted, session runs max 1 hour (instead of typical 1.5 hours)</em>
                     </div>
                 </div>
             </div>
-            <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">If family requests phone call: Schedule and complete up to 30-minute pre-session call</div>
-            </div>
-            
-            <p style="margin: 15px 0 5px 0; font-weight: bold;">Technical Preparation:</p>
-            <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Create Zoom meeting link</div>
-            </div>
-            <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Test technology/connection</div>
-            </div>
-            <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Ensure handouts are ready to attach</div>
-            </div>
-
-            <details style="margin-top: 15px;">
+            <details style="margin: 2px 0 12px 38px;">
                 <summary style="cursor: pointer; font-weight: bold; color: #2980b9;">📧 Email Template (Click to expand)</summary>
                 <div class="email-template">Hello [NAME],
 
-I am the [OT/SLP] on your QuickStart team. I look forward to meeting you and your child for our scheduled Zoom call [tomorrow/DATE] at [TIME]!
+I am the [OT/SLP] on your QuickStart team. I look forward to meeting you and your child for our scheduled Microsoft Teams call [tomorrow/DATE] at [TIME]!
 
 Our time will be spent with me observing play activities between you and your child to complete items from the ESDM Checklist. We can also discuss daily routines that you are looking for some support with, which may include both play routines as well as daily living routines (e.g. toileting, feeding, sleep). It would be helpful to have some toys and preferred activities (e.g., songs, people games) available to help me see what typical play and interactions look like. I have attached handouts with some ideas for setting up the room and for toys to have on hand.
 
-If you prefer to have a phone call ahead of getting on Zoom, we could meet that way for up to 30 minutes to discuss your priorities or any questions that you might have before jumping into play. Please let me know if you would like to start out on the phone at [TIME], or if you prefer to start on Zoom.
+If you prefer to have a phone call ahead of getting on Teams, we could meet that way for up to 30 minutes to discuss your priorities or any questions that you might have before jumping into play. Please let me know if you would like to start out on the phone at [TIME], or if you prefer to start on Teams.
 
-Here is the link to join the Zoom call: [ZOOM LINK]
+QuickStart Virtual Meeting Room ([ACRONYM OF CHILD])
+Please join using the link below at your scheduled appointment time (or right after our phone call, if we start on the phone).
+
+Join Meeting: [TEAMS LINK]
+
+Please wait in the lobby until a staff member admits you.
+
+If you have trouble connecting or experience any technical difficulties, please reply to this email or call my work cell at [NUMBER].
 
 Talk to you soon,
 [NAME]
 
 Attachments:
 • Preparing the environment
-• QSNS-How to use Zoom
+• How to Use Microsoft Teams
 • Toys for QS</div>
             </details>
+            <div class="checkbox-item">
+                <input type="checkbox" class="checkbox" name="s1-virtual-call" data-key="s1-virtual-call">
+                <div class="checkbox-text">If family requests phone call: Schedule and complete up to 30-minute pre-session call</div>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" class="checkbox" name="s1-virtual-test" data-key="s1-virtual-test">
+                <div class="checkbox-text">Test technology/connection in Teams</div>
+            </div>
+
+            <div class="info-box">
+                <strong>At the session:</strong>
+                <ul style="margin: 5px 0; padding-left: 20px;">
+                    <li>The family waits in the lobby until you admit them. Confirm who is present before you begin.</li>
+                    <li>Monitor your work cell and email in case the family tries to reach you (your email tells them to call or reply if they have trouble connecting).</li>
+                    <li>If the family is late: call them before ending the session, as they may be having trouble with the link.</li>
+                    <li>Record only when required, and with appropriate consent.</li>
+                    <li>Do not share the link publicly: give it only to the family and others who are meant to attend. If it has been shared more widely, or a privacy concern arises: connect with zone supervisor (a new room replaces the old link).</li>
+                </ul>
+                <em>Full steps and settings: "How to Create a Teams Virtual Meeting Room" and "Purpose of Teams Virtual Meeting Room" in the QuickStart NS Manual.</em>
+            </div>
         </div>
 
         <div class="checklist-section">
             <h3>Review Child Consent Forms</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-consent-tab" data-key="s1-consent-tab">
                 <div class="checkbox-text">Check "PC Program Documentation" tab in ShareVision</div>
             </div>
             <div class="info-box">
@@ -420,27 +459,27 @@ Attachments:
         <div class="checklist-section">
             <h3>Gather All Needed Materials</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-materials-binder" data-key="s1-materials-binder">
                 <div class="checkbox-text">A copy of the parent binder</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-materials-consent" data-key="s1-materials-consent">
                 <div class="checkbox-text">Copies of consent forms (if needed)</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-materials-esdm" data-key="s1-materials-esdm">
                 <div class="checkbox-text">ESDM Curricular Checklist</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-materials-supplementary" data-key="s1-materials-supplementary">
                 <div class="checkbox-text">OT/SLP Supplementary handout</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-materials-suggestions" data-key="s1-materials-suggestions">
                 <div class="checkbox-text">OT/SLP suggestions handout</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s1-materials-toys" data-key="s1-materials-toys">
                 <div class="checkbox-text">Toys/materials for session</div>
             </div>
         </div>
@@ -453,23 +492,31 @@ Attachments:
         <div class="checklist-section">
             <h3>Review Child ShareVision Profile</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-review-profile" data-key="s2-review-profile">
                 <div class="checkbox-text">General profile page</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-review-intake" data-key="s2-review-intake">
                 <div class="checkbox-text">Intake notes (including the COPM)</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-review-soap" data-key="s2-review-soap">
                 <div class="checkbox-text">SOAP Notes</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-review-esdm" data-key="s2-review-esdm">
+                <div class="checkbox-text">ESDM Curriculum Checklist so far: what still needs assessing, and items scored from parent report or as partial to observe again
+                    <div style="margin-left: 0; margin-top: 5px; font-size: 12px; color: #555;">
+                        <em>On QS SharePoint (not ShareVision): OT / S-LP Resources &gt; zone &gt; year and cohort &gt; month the child started &gt; child's initials &gt; "Initial ESDM Assessment"</em>
+                    </div>
+                </div>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" class="checkbox" name="s2-review-partners" data-key="s2-review-partners">
                 <div class="checkbox-text">Community Partners and Programs</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-review-progdocs" data-key="s2-review-progdocs">
                 <div class="checkbox-text">Program documentation (check for consent forms)</div>
             </div>
         </div>
@@ -477,68 +524,111 @@ Attachments:
         <div id="homeSafetyPre2" class="home-safety-section" style="display: none;">
             <h3>🏠 Home-Based Safety Checklist - Pre-Session</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-home-previsit" data-key="s2-home-previsit">
                 <div class="checkbox-text">Review pre-visit safety checklist (completed by supervisor)</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-home-onsite" data-key="s2-home-onsite">
                 <div class="checkbox-text">If NOT the first home visit overall: Also review on-site safety checklist</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-home-riskplan" data-key="s2-home-riskplan">
                 <div class="checkbox-text">If risks identified: Review risk description and safety plan</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-home-signoff" data-key="s2-home-signoff">
                 <div class="checkbox-text">If risks identified: Add comment to safety checklist to sign off</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-home-questions" data-key="s2-home-questions">
                 <div class="checkbox-text">If questions about risks/safety plan: Connect with zone supervisor</div>
             </div>
         </div>
 
         <div id="virtualPre2" class="virtual-section" style="display: none;">
-            <h3>💻 Virtual Session - Contact & Scheduling</h3>
+            <h3>💻 Virtual Session (Microsoft Teams) - Contact & Scheduling</h3>
             <p style="margin: 5px 0 10px 0; font-size: 13px;"><em>Timeline: Up to 2 days prior (or same-day if not early morning)</em></p>
+
+            <div class="info-box no-print">
+                <strong>Virtual sessions are held on Microsoft Teams (Zoom is no longer used).</strong>
+                <ul style="margin: 5px 0; padding-left: 20px;">
+                    <li>A child's virtual sessions all use one <strong>Teams Virtual Meeting Room</strong>: a single link for the whole program. There is no new link to create for each session.</li>
+                    <li><strong>Virtual family:</strong> the zone supervisor creates the room and adds the link as an announcement on the child's ShareVision profile and in the calendar events for the OT/SLP sessions.</li>
+                    <li><strong>Non-virtual family:</strong> the Parent Coach creates the room (for S6 and S19, if applicable), so there may be no room yet when one of your sessions is switched to virtual (e.g., illness, inclement weather).</li>
+                    <li>Once a room exists, a rescheduled, added or switched-to-virtual session uses the same link.</li>
+                </ul>
+            </div>
             
             <p style="margin: 10px 0 5px 0; font-weight: bold;">First Individual Virtual Session (not first overall):</p>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-virtual-link" data-key="s2-virtual-link">
+                <div class="checkbox-text">Find the family's Teams Virtual Meeting Room link (announcement on the child's ShareVision profile)
+                    <div style="margin-left: 0; margin-top: 5px; font-size: 12px; color: #555;">
+                        <em>The calendar event for the session should show the same link. If it shows a different Teams link (one can be added to an event automatically), use the ShareVision link. If no link has been posted: connect with zone supervisor</em>
+                    </div>
+                </div>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" class="checkbox" name="s2-virtual-coorganizer" data-key="s2-virtual-coorganizer">
+                <div class="checkbox-text">Confirm you have been added as a co-organizer of the room (if not: ask the person who created it; for a virtual family, the zone supervisor)</div>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" class="checkbox" name="s2-virtual-soapcall" data-key="s2-virtual-soapcall">
                 <div class="checkbox-text">Review SOAP notes to determine if family wants pre-session phone call and/or if one should be suggested based on previous virtual session</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Send email with Zoom link (adjust wording based on family familiarity)</div>
+                <input type="checkbox" class="checkbox" name="s2-virtual-email" data-key="s2-virtual-email">
+                <div class="checkbox-text">Send email with the Teams Virtual Meeting Room link (adjust wording based on family familiarity; example wording below)</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Include handouts only if not already provided</div>
+                <input type="checkbox" class="checkbox" name="s2-virtual-handouts" data-key="s2-virtual-handouts">
+                <div class="checkbox-text">Include handouts only if not already provided
+                    <div style="margin-left: 0; margin-top: 5px; font-size: 12px; color: #555;">
+                        <em>If you plan to observe a snack or meal: also attach "Setting up a Meal or Snack"</em>
+                    </div>
+                </div>
             </div>
+            <details style="margin: 2px 0 12px 38px;">
+                <summary style="cursor: pointer; font-weight: bold; color: #2980b9;">📧 Example email wording (Click to expand)</summary>
+                <div class="email-template">QuickStart Virtual Meeting Room ([ACRONYM OF CHILD])
+Please join using the link below at your scheduled appointment time.
+
+Join Meeting: [TEAMS LINK]
+
+Please wait in the lobby until a staff member admits you.
+
+If you have trouble connecting or experience any technical difficulties, please reply to this email or call my work cell at [NUMBER].</div>
+            </details>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-virtual-call" data-key="s2-virtual-call">
                 <div class="checkbox-text">If phone call needed: Schedule and complete up to 30-minute pre-session call
                     <div style="margin-left: 0; margin-top: 5px; font-size: 12px; color: #555;">
                         <em>Note: If phone call conducted, session runs max 1 hour (instead of typical 1.5 hours)</em>
                     </div>
                 </div>
             </div>
-            
-            <p style="margin: 15px 0 5px 0; font-weight: bold;">Technical Preparation:</p>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Create Zoom meeting link</div>
+                <input type="checkbox" class="checkbox" name="s2-virtual-test" data-key="s2-virtual-test">
+                <div class="checkbox-text">Test technology/connection in Teams</div>
             </div>
-            <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Test technology/connection</div>
+
+            <div class="info-box">
+                <strong>At the session:</strong>
+                <ul style="margin: 5px 0; padding-left: 20px;">
+                    <li>The family waits in the lobby until you admit them. Confirm who is present before you begin.</li>
+                    <li>Monitor your work cell and email in case the family tries to reach you (your email tells them to call or reply if they have trouble connecting).</li>
+                    <li>If the family is late: call them before ending the session, as they may be having trouble with the link.</li>
+                    <li>Record only when required, and with appropriate consent.</li>
+                    <li>Do not share the link publicly: give it only to the family and others who are meant to attend. If it has been shared more widely, or a privacy concern arises: connect with zone supervisor (a new room replaces the old link).</li>
+                </ul>
+                <em>Full steps and settings: "How to Create a Teams Virtual Meeting Room" and "Purpose of Teams Virtual Meeting Room" in the QuickStart NS Manual.</em>
             </div>
         </div>
 
         <div class="checklist-section">
             <h3>Review Child Consent Forms</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-consent-tab" data-key="s2-consent-tab">
                 <div class="checkbox-text">Check "PC Program Documentation" tab in ShareVision</div>
             </div>
             <div class="info-box">
@@ -554,23 +644,23 @@ Attachments:
         <div class="checklist-section">
             <h3>Gather All Needed Materials</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-materials-consent" data-key="s2-materials-consent">
                 <div class="checkbox-text">Copies of consent forms (if needed)</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-materials-esdm" data-key="s2-materials-esdm">
                 <div class="checkbox-text">ESDM Curricular Checklist</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-materials-supplementary" data-key="s2-materials-supplementary">
                 <div class="checkbox-text">OT/SLP Supplementary handout</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-materials-suggestions" data-key="s2-materials-suggestions">
                 <div class="checkbox-text">OT/SLP suggestions handout</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s2-materials-toys" data-key="s2-materials-toys">
                 <div class="checkbox-text">Toys/materials for session</div>
             </div>
         </div>
@@ -583,11 +673,19 @@ Attachments:
         <div class="checklist-section">
             <h3>Review Child ShareVision Profile</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-review-soap" data-key="s3-review-soap">
                 <div class="checkbox-text">SOAP Notes</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-review-esdm" data-key="s3-review-esdm">
+                <div class="checkbox-text">ESDM Curriculum Checklist so far: what still needs assessing, and items scored from parent report or as partial to observe again
+                    <div style="margin-left: 0; margin-top: 5px; font-size: 12px; color: #555;">
+                        <em>On QS SharePoint (not ShareVision): OT / S-LP Resources &gt; zone &gt; year and cohort &gt; month the child started &gt; child's initials &gt; "Initial ESDM Assessment"</em>
+                    </div>
+                </div>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" class="checkbox" name="s3-review-partners" data-key="s3-review-partners">
                 <div class="checkbox-text">Community Partners and Programs</div>
             </div>
         </div>
@@ -595,72 +693,115 @@ Attachments:
         <div id="homeSafetyPre3" class="home-safety-section" style="display: none;">
             <h3>🏠 Home-Based Safety Checklist - Pre-Session</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-home-previsit" data-key="s3-home-previsit">
                 <div class="checkbox-text">Review pre-visit safety checklist (completed by supervisor)</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-home-onsite" data-key="s3-home-onsite">
                 <div class="checkbox-text">If NOT the first home visit overall: Also review on-site safety checklist</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-home-riskplan" data-key="s3-home-riskplan">
                 <div class="checkbox-text">If risks identified: Review risk description and safety plan</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-home-signoff" data-key="s3-home-signoff">
                 <div class="checkbox-text">If risks identified: Add comment to safety checklist to sign off</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-home-questions" data-key="s3-home-questions">
                 <div class="checkbox-text">If questions about risks/safety plan: Connect with zone supervisor</div>
             </div>
         </div>
 
         <div id="virtualPre3" class="virtual-section" style="display: none;">
-            <h3>💻 Virtual Session - Contact & Scheduling</h3>
+            <h3>💻 Virtual Session (Microsoft Teams) - Contact & Scheduling</h3>
             <p style="margin: 5px 0 10px 0; font-size: 13px;"><em>Timeline: Up to 2 days prior (or same-day if not early morning)</em></p>
+
+            <div class="info-box no-print">
+                <strong>Virtual sessions are held on Microsoft Teams (Zoom is no longer used).</strong>
+                <ul style="margin: 5px 0; padding-left: 20px;">
+                    <li>A child's virtual sessions all use one <strong>Teams Virtual Meeting Room</strong>: a single link for the whole program. There is no new link to create for each session.</li>
+                    <li><strong>Virtual family:</strong> the zone supervisor creates the room and adds the link as an announcement on the child's ShareVision profile and in the calendar events for the OT/SLP sessions.</li>
+                    <li><strong>Non-virtual family:</strong> the Parent Coach creates the room (for S6 and S19, if applicable), so there may be no room yet when one of your sessions is switched to virtual (e.g., illness, inclement weather).</li>
+                    <li>Once a room exists, a rescheduled, added or switched-to-virtual session uses the same link.</li>
+                </ul>
+            </div>
             
             <p style="margin: 10px 0 5px 0; font-weight: bold;">Subsequent Virtual Sessions:</p>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Send email with Zoom link</div>
+                <input type="checkbox" class="checkbox" name="s3-virtual-link" data-key="s3-virtual-link">
+                <div class="checkbox-text">Find the family's Teams Virtual Meeting Room link (announcement on the child's ShareVision profile)
+                    <div style="margin-left: 0; margin-top: 5px; font-size: 12px; color: #555;">
+                        <em>The calendar event for the session should show the same link. If it shows a different Teams link (one can be added to an event automatically), use the ShareVision link. If no link has been posted: connect with zone supervisor</em>
+                    </div>
+                </div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-virtual-coorganizer" data-key="s3-virtual-coorganizer">
+                <div class="checkbox-text">Confirm you have been added as a co-organizer of the room (if not: ask the person who created it; for a virtual family, the zone supervisor)</div>
+            </div>
+            <div class="checkbox-item">
+                <input type="checkbox" class="checkbox" name="s3-virtual-email" data-key="s3-virtual-email">
+                <div class="checkbox-text">Send email with the Teams Virtual Meeting Room link (the same link every time; example wording below)
+                    <div style="margin-left: 0; margin-top: 5px; font-size: 12px; color: #555;">
+                        <em>If you plan to observe a snack or meal: attach "Setting up a Meal or Snack"</em>
+                    </div>
+                </div>
+            </div>
+            <details style="margin: 2px 0 12px 38px;">
+                <summary style="cursor: pointer; font-weight: bold; color: #2980b9;">📧 Example email wording (Click to expand)</summary>
+                <div class="email-template">QuickStart Virtual Meeting Room ([ACRONYM OF CHILD])
+Please join using the link below at your scheduled appointment time.
+
+Join Meeting: [TEAMS LINK]
+
+Please wait in the lobby until a staff member admits you.
+
+If you have trouble connecting or experience any technical difficulties, please reply to this email or call my work cell at [NUMBER].</div>
+            </details>
+            <div class="checkbox-item">
+                <input type="checkbox" class="checkbox" name="s3-virtual-call" data-key="s3-virtual-call">
                 <div class="checkbox-text">Arrange phone call only if family has indicated preference for this
                     <div style="margin-left: 0; margin-top: 5px; font-size: 12px; color: #555;">
                         <em>Note: If phone call conducted, session runs max 1 hour (instead of typical 1.5 hours)</em>
                     </div>
                 </div>
             </div>
-            
-            <p style="margin: 15px 0 5px 0; font-weight: bold;">Technical Preparation:</p>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Create Zoom meeting link</div>
+                <input type="checkbox" class="checkbox" name="s3-virtual-test" data-key="s3-virtual-test">
+                <div class="checkbox-text">Test technology/connection in Teams</div>
             </div>
-            <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
-                <div class="checkbox-text">Test technology/connection</div>
+
+            <div class="info-box">
+                <strong>At the session:</strong>
+                <ul style="margin: 5px 0; padding-left: 20px;">
+                    <li>The family waits in the lobby until you admit them. Confirm who is present before you begin.</li>
+                    <li>Monitor your work cell and email in case the family tries to reach you (your email tells them to call or reply if they have trouble connecting).</li>
+                    <li>If the family is late: call them before ending the session, as they may be having trouble with the link.</li>
+                    <li>Record only when required, and with appropriate consent.</li>
+                    <li>Do not share the link publicly: give it only to the family and others who are meant to attend. If it has been shared more widely, or a privacy concern arises: connect with zone supervisor (a new room replaces the old link).</li>
+                </ul>
+                <em>Full steps and settings: "How to Create a Teams Virtual Meeting Room" and "Purpose of Teams Virtual Meeting Room" in the QuickStart NS Manual.</em>
             </div>
         </div>
 
         <div class="checklist-section">
             <h3>Gather All Needed Materials</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-materials-esdm" data-key="s3-materials-esdm">
                 <div class="checkbox-text">ESDM Curricular Checklist</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-materials-supplementary" data-key="s3-materials-supplementary">
                 <div class="checkbox-text">OT/SLP Supplementary handout</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-materials-suggestions" data-key="s3-materials-suggestions">
                 <div class="checkbox-text">OT/SLP suggestions handout</div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="s3-materials-toys" data-key="s3-materials-toys">
                 <div class="checkbox-text">Toys/materials for session</div>
             </div>
         </div>
@@ -673,7 +814,7 @@ Attachments:
         <div class="checklist-section">
             <h3>Session Recommendations</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="post-recs-sheet" data-key="post-recs-sheet">
                 <div class="checkbox-text"><strong>Preferred:</strong> Provided recommendations on suggestion sheet (in-person)
                     <div style="margin-left: 0; margin-top: 5px; font-size: 13px; color: #555;">
                         <em>Timeline: In the moment | Reminder: Take photo for SOAP note</em>
@@ -681,10 +822,10 @@ Attachments:
                 </div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="post-recs-email" data-key="post-recs-email">
                 <div class="checkbox-text"><strong>Alternative:</strong> Send email of recommendations to family
                     <div style="margin-left: 0; margin-top: 5px; font-size: 13px; color: #555;">
-                        <em>Timeline: 2-3 working days</em>
+                        <em>Timeline: 2-3 working days | Copy the family's other QS clinician and the Parent Coach</em>
                     </div>
                 </div>
             </div>
@@ -693,7 +834,7 @@ Attachments:
         <div class="checklist-section">
             <h3>ESDM Checklist & Supplementary Handout</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="post-esdm-checklist" data-key="post-esdm-checklist">
                 <div class="checkbox-text">Update the ESDM checklist - observations and notes
                     <div style="margin-left: 0; margin-top: 5px; font-size: 13px; color: #555;">
                         <em>Timeline: Same day or next day</em>
@@ -701,7 +842,7 @@ Attachments:
                 </div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="post-esdm-supplementary" data-key="post-esdm-supplementary">
                 <div class="checkbox-text">Complete the OT/SLP Supplementary handout
                     <div style="margin-left: 0; margin-top: 5px; font-size: 13px; color: #555;">
                         <em>Timeline: Same day or next day</em>
@@ -713,7 +854,7 @@ Attachments:
         <div class="checklist-section">
             <h3>Update ShareVision</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="post-sv-attendance" data-key="post-sv-attendance">
                 <div class="checkbox-text">Complete attendance tracker
                     <div style="margin-left: 0; margin-top: 5px; font-size: 13px; color: #555;">
                         <em>Timeline: Before next team member's session</em>
@@ -721,7 +862,7 @@ Attachments:
                 </div>
             </div>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="post-sv-soap" data-key="post-sv-soap">
                 <div class="checkbox-text">Complete SOAP Note
                     <div style="margin-left: 0; margin-top: 5px; font-size: 13px; color: #555;">
                         <em>Timeline: Within 1 week | Upload OT/SLP Supplementary handout</em>
@@ -733,7 +874,7 @@ Attachments:
                 <h3>🏠 Home-Based Safety Checklist</h3>
                 <p style="margin: 5px 0 10px 0; font-size: 14px;"><strong>First Home Visit Overall (Any Team Member):</strong></p>
                 <div class="checkbox-item">
-                    <input type="checkbox" class="checkbox">
+                    <input type="checkbox" class="checkbox" name="post-home-onsite" data-key="post-home-onsite">
                     <div class="checkbox-text">Complete "on-site safety checklist" in ShareVision (same day)
                         <div style="margin-left: 0; margin-top: 5px; font-size: 13px; color: #555;">
                             <em>Based on direct observations</em>
@@ -741,25 +882,25 @@ Attachments:
                     </div>
                 </div>
                 <div class="checkbox-item">
-                    <input type="checkbox" class="checkbox">
+                    <input type="checkbox" class="checkbox" name="post-home-norisks" data-key="post-home-norisks">
                     <div class="checkbox-text">If NO new risks: Select "no changes or risks were identified"</div>
                 </div>
                 <div class="checkbox-item">
-                    <input type="checkbox" class="checkbox">
+                    <input type="checkbox" class="checkbox" name="post-home-newrisks-fill" data-key="post-home-newrisks-fill">
                     <div class="checkbox-text">If new risks: Fill out relevant portions of checklist</div>
                 </div>
                 <div class="checkbox-item">
-                    <input type="checkbox" class="checkbox">
+                    <input type="checkbox" class="checkbox" name="post-home-newrisks-flag" data-key="post-home-newrisks-flag">
                     <div class="checkbox-text">If new risks: Flag zone supervisor immediately</div>
                 </div>
                 
                 <p style="margin: 15px 0 10px 0; font-size: 14px;"><strong>Subsequent Home Visits:</strong></p>
                 <div class="checkbox-item">
-                    <input type="checkbox" class="checkbox">
+                    <input type="checkbox" class="checkbox" name="post-home-tracker" data-key="post-home-tracker">
                     <div class="checkbox-text">Complete attendance tracker field about checklist updates</div>
                 </div>
                 <div class="checkbox-item">
-                    <input type="checkbox" class="checkbox">
+                    <input type="checkbox" class="checkbox" name="post-home-update" data-key="post-home-update">
                     <div class="checkbox-text">If checklist needs updating: Notify supervisor and discuss
                         <div style="margin-left: 0; margin-top: 5px; font-size: 13px; color: #555;">
                             <em>Includes new risks not noted by first visitor</em>
@@ -773,11 +914,11 @@ Attachments:
             <div class="virtual-section" style="margin: 0; padding: 15px;">
                 <h3 style="margin-top: 0;">💻 Virtual Session - Documentation</h3>
                 <div class="checkbox-item">
-                    <input type="checkbox" class="checkbox">
+                    <input type="checkbox" class="checkbox" name="post-virtual-format" data-key="post-virtual-format">
                     <div class="checkbox-text">In SOAP note: Document how virtual format went</div>
                 </div>
                 <div class="checkbox-item">
-                    <input type="checkbox" class="checkbox">
+                    <input type="checkbox" class="checkbox" name="post-virtual-phonepref" data-key="post-virtual-phonepref">
                     <div class="checkbox-text">In SOAP note: Note family's preference for phone check-ins for future sessions</div>
                 </div>
             </div>
@@ -786,7 +927,7 @@ Attachments:
         <div class="checklist-section">
             <h3>Referrals / Phone or Email Contacts</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="post-referrals" data-key="post-referrals">
                 <div class="checkbox-text">Complete required actions on any recommended referrals
                     <div style="margin-left: 0; margin-top: 5px; font-size: 13px; color: #555;">
                         <em>Timeline: 1-2 weeks | Update "Community Partners and Programs" tab</em>
@@ -798,7 +939,7 @@ Attachments:
         <div class="checklist-section">
             <h3>Mileage</h3>
             <div class="checkbox-item">
-                <input type="checkbox" class="checkbox">
+                <input type="checkbox" class="checkbox" name="post-mileage" data-key="post-mileage">
                 <div class="checkbox-text">Update travel expense form (if claimable mileage)
                     <div style="margin-left: 0; margin-top: 5px; font-size: 13px; color: #555;">
                         <em>Timeline: By 3rd business day of following month</em>
@@ -851,6 +992,52 @@ Attachments:
             displaySavedSessions();
         };
 
+        // Saved progress is kept by each tick box's fixed key (its data-key), so adding, moving or
+        // removing an item later cannot move a saved tick onto a different item. A new tick box needs a new, unique
+        // data-key, repeated as its name, and nothing else. (The name is for the browser: when it puts
+        // back unsaved ticks by itself, after a reload or when a sleeping tab is reopened, a name makes
+        // it match each box by that name and not by its position on the page.)
+        // From 15 October 2025 until December 2026 ticks were saved by position, in a "checkboxes" list.
+        // LEGACY_ORDER is the order the 76 boxes had then: never edit it, and never reuse one of its
+        // keys for a different item. It is used to read those older records, and to write the same
+        // list beside "checks" in every new record, so that a copy of the older page still open in
+        // another tab reads a new record onto the right lines.
+        // A "checkboxes" list of any other length comes from one of the two layouts published before
+        // 15 October 2025 (38 and 78 boxes, in another order). Its ticks are not restored: by position
+        // they would land on the wrong lines.
+        const LEGACY_ORDER = [
+            's1-review-profile', 's1-review-intake', 's1-review-partners', 's1-review-progdocs',
+            's1-home-previsit', 's1-home-onsite', 's1-home-riskplan', 's1-home-signoff',
+            's1-home-questions', 's1-virtual-email', 's1-virtual-handouts', 's1-virtual-offercall',
+            's1-virtual-call', 's1-virtual-link', 's1-virtual-test', 's1-virtual-handoutsready',
+            's1-consent-tab', 's1-materials-binder', 's1-materials-consent', 's1-materials-esdm',
+            's1-materials-supplementary', 's1-materials-suggestions', 's1-materials-toys', 's2-review-profile',
+            's2-review-intake', 's2-review-soap', 's2-review-partners', 's2-review-progdocs',
+            's2-home-previsit', 's2-home-onsite', 's2-home-riskplan', 's2-home-signoff',
+            's2-home-questions', 's2-virtual-soapcall', 's2-virtual-email', 's2-virtual-handouts',
+            's2-virtual-call', 's2-virtual-link', 's2-virtual-test', 's2-consent-tab',
+            's2-materials-consent', 's2-materials-esdm', 's2-materials-supplementary', 's2-materials-suggestions',
+            's2-materials-toys', 's3-review-soap', 's3-review-partners', 's3-home-previsit',
+            's3-home-onsite', 's3-home-riskplan', 's3-home-signoff', 's3-home-questions',
+            's3-virtual-email', 's3-virtual-call', 's3-virtual-link', 's3-virtual-test',
+            's3-materials-esdm', 's3-materials-supplementary', 's3-materials-suggestions', 's3-materials-toys',
+            'post-recs-sheet', 'post-recs-email', 'post-esdm-checklist', 'post-esdm-supplementary',
+            'post-sv-attendance', 'post-sv-soap', 'post-home-onsite', 'post-home-norisks',
+            'post-home-newrisks-fill', 'post-home-newrisks-flag', 'post-home-tracker', 'post-home-update',
+            'post-virtual-format', 'post-virtual-phonepref', 'post-referrals', 'post-mileage',
+        ];
+
+        function readChecks(data) {
+            if (data.checks) return data.checks;
+            const checks = {};
+            const old = data.checkboxes || {};
+            if (Object.keys(old).length !== LEGACY_ORDER.length) return checks;
+            LEGACY_ORDER.forEach((key, i) => {
+                if (old[i] !== undefined) checks[key] = old[i];
+            });
+            return checks;
+        }
+
         function saveProgress() {
             const name = document.getElementById('childName').value;
             const date = document.getElementById('sessionDate').value;
@@ -862,10 +1049,12 @@ Attachments:
                 return;
             }
             
-            const boxes = {};
-            document.querySelectorAll('.checkbox').forEach((cb, i) => boxes[i] = cb.checked);
+            const checks = {};
+            document.querySelectorAll('.checkbox').forEach(cb => checks[cb.dataset.key] = cb.checked);
+            const checkboxes = {};
+            LEGACY_ORDER.forEach((key, i) => checkboxes[i] = checks[key] === true);
             
-            const data = { childName: name, sessionDate: date, sessionType: type, sessionLocation: loc, checkboxes: boxes, savedAt: new Date().toISOString() };
+            const data = { childName: name, sessionDate: date, sessionType: type, sessionLocation: loc, checks: checks, checkboxes: checkboxes, savedAt: new Date().toISOString() };
             const sessions = JSON.parse(localStorage.getItem('slpOtSessions') || '[]');
             const idx = sessions.findIndex(s => s.childName === name && s.sessionDate === date && s.sessionType === type && s.sessionLocation === loc);
             
@@ -893,11 +1082,10 @@ Attachments:
             
             showSession();
             
-            setTimeout(() => {
-                document.querySelectorAll('.checkbox').forEach((cb, i) => {
-                    if (data.checkboxes[i] !== undefined) cb.checked = data.checkboxes[i];
-                });
-            }, 100);
+            const checks = readChecks(data);
+            document.querySelectorAll('.checkbox').forEach(cb => {
+                cb.checked = checks[cb.dataset.key] === true;
+            });
             
             alert('Loaded session for ' + data.childName);
         }
