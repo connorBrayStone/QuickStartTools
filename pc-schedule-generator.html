@@ -147,9 +147,9 @@
     <div><label>S1 date</label><input type="date" id="startDate" data-f oninput="onField()"></div>
     <div><label>Regular session day</label><select id="sessionDay" data-f onchange="onField()"><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option></select></div>
     <div><label>Regular session time (S5+)</label><input type="time" id="sessionTime" data-f value="13:30" oninput="onField()"></div>
-    <div><label>Delivery</label><select id="delivery" data-f onchange="onField()"><option value="in-person">In-person</option><option value="zoom">Zoom / online</option></select></div>
+    <div><label>Delivery</label><select id="delivery" data-f onchange="onField()"><option value="in-person">In-person</option><option value="zoom">Teams / online</option></select></div>
     <div><label>Location</label><select id="location" data-f onchange="onField(); toggleCustomLoc()">
-      <option>Halifax Office</option><option>Home</option><option>Zoom</option><option>New Minas Office</option><option>Bridgewater Office</option><option>Yarmouth Office</option><option>Truro Office</option><option>New Glasgow Office</option><option>Sydney Office</option><option value="custom">Other…</option></select></div>
+      <option>Halifax Office</option><option>Home</option><option value="Zoom">Teams</option><option>New Minas Office</option><option>Bridgewater Office</option><option>Yarmouth Office</option><option>Truro Office</option><option>New Glasgow Office</option><option>Sydney Office</option><option value="custom">Other…</option></select></div>
     <div id="customLocWrap" style="display:none"><label>Other location</label><input type="text" id="customLoc" data-f oninput="onField()"></div>
   </div>
 
@@ -242,9 +242,36 @@ function blankRec(){ return { participantName:'', pcName:'', pcPhone:'', pcEmail
   comp:[{type:'SLP',name:'',time:''},{type:'OT',name:'',time:''},{type:'SLP',name:'',time:''},{type:'OT',name:'',time:''}],
   deviationReason:'', vacations:[], schedule:null, savedAt:'' }; }
 
+// ---------- Microsoft Teams (virtual sessions moved from Zoom; changed here in December 2026) ----------
+// What is shown and printed is "Teams" ("Microsoft Teams" wrapped in every row of the printed handout and pushed
+// it onto a second page). The values saved behind the two dropdowns stay as they were
+// (delivery 'zoom', location 'Zoom'), so records saved before the change, exported .json files and a copy of the
+// older page still open in another tab all keep working. Never change those two values.
+const ZOOM_LOC='Zoom', TEAMS='Teams', TEAMS_PHONE='Teams / phone';
+// Zoom is no longer the location of a session still to come. A schedule generated before the change holds "Zoom"
+// as the location of the goal-sharing meeting, "Zoom / phone" for S19 of an online family, and "Zoom" on every
+// session of a family whose location was Zoom. A session dated today or later whose location is exactly one of
+// those two texts is shown as "Teams" / "Teams / phone". This is a standing rule, not a one-time conversion: it
+// runs over every saved record each time the page loads, on a record when its file is imported, and on the open
+// record after a session is edited or rescheduled. Sessions already past, sessions marked not attended, sessions
+// whose date cannot be read, and any other text are left as they are. The star that marks a session as changed
+// by hand is not touched, so it keeps its meaning.
+function teamsLabels(r){
+  if(!r||!Array.isArray(r.schedule)) return false;
+  const today=parse(iso(new Date())); let n=0;
+  r.schedule.forEach(s=>{
+    if(!s||s.noSession||s.cancelled||typeof s.date!=='string') return;
+    const d=parse(s.date); if(isNaN(d)||d<today) return;   // dates can be typed by hand: compare dates, not text
+    if(s.location==='Zoom'){ s.location=TEAMS; n++; }
+    else if(s.location==='Zoom / phone'){ s.location=TEAMS_PHONE; n++; }
+  });
+  return n>0;
+}
+
 let all=[], active=-1, rec=null, loading=false, editing=null;
 const KEY='pcSchedGen', AKEY='pcSchedGen_active';
-function loadAll(){ try{ all=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch{ all=[]; } }
+function loadAll(){ try{ all=JSON.parse(localStorage.getItem(KEY)||'[]'); }catch{ all=[]; }
+  if(Array.isArray(all)&&all.map(teamsLabels).some(Boolean)){ try{ localStorage.setItem(KEY,JSON.stringify(all)); }catch{} } }
 function persist(){ if(active<0) return; rec.savedAt=new Date().toISOString(); all[active]=rec; try{ localStorage.setItem(KEY,JSON.stringify(all)); localStorage.setItem(AKEY,String(active)); }catch{} renderTabs(); }
 
 // ---------- tabs ----------
@@ -262,7 +289,7 @@ function deleteActive(){ if(active<0||!confirm(`Delete the schedule for ${rec.pa
 function fillForm(){ document.querySelectorAll('[data-f]').forEach(el=>{ if(el.id in rec) el.value=rec[el.id]; }); toggleCustomLoc(); }
 function onField(){ if(loading||!rec) return; document.querySelectorAll('[data-f]').forEach(el=>{ if(el.id in rec) rec[el.id]=el.value; }); persist(); }
 function toggleCustomLoc(){ document.getElementById('customLocWrap').style.display=document.getElementById('location').value==='custom'?'':'none'; }
-function locationText(){ return rec.location==='custom'?(rec.customLoc||'TBD'):rec.location; }
+function locationText(){ const t=rec.location==='custom'?(rec.customLoc||'TBD'):rec.location; return t===ZOOM_LOC?TEAMS:t; }
 
 function removeComp(i){ if(rec.comp.length<=1) return; rec.comp.splice(i,1); renderComp(); persist(); }
 function setCompCount(k){ while(rec.comp.length<k) rec.comp.push({type:'OT',name:'',time:''}); rec.comp.length=k; renderComp(); persist(); }
@@ -323,7 +350,7 @@ function generate(){
     else { type='PC'; prof=rec.pcName||'Parent Coach'; time=n>=18?'TBD':rec.sessionTime; }
     const phase=n<=k+1?'consult':n<=17?'coaching':'followup';   // baseline S(k+1) stays in the assessment block
     const goalSharing=n===k+2;           // first coaching session is always the goal-sharing meeting
-    const location=(n===19&&rec.delivery==='zoom')?'Zoom / phone':goalSharing?'Zoom':loc;
+    const location=(n===19&&rec.delivery==='zoom')?TEAMS_PHONE:goalSharing?TEAMS:loc;
     rows.push({num:n,type,prof,phase,baseline:n===k+1,goalSharing,duration:n<=k?1.5:1,date:iso(cur),time,location,changed:false,cancelled:false});
     if(n===17) s17=new Date(cur);
     if(n===k+1){ cur=addDays(cur,7); const h=holidayOn(cur); rows.push({noSession:true,breakWeek:true,reason:'Break week – goal writing'+(h?' (also '+h.name+')':''),date:iso(cur)}); }
@@ -368,19 +395,19 @@ function saveEdit(i){
     const diff=Math.round((parse(nd)-parse(old))/86400000);
     if(Math.abs(diff)>=7 && i<rec.schedule.length-1 && confirm(`Shift all later sessions by ${diff} days too?`)) for(let j=i+1;j<rec.schedule.length;j++) rec.schedule[j].date=iso(addDays(parse(rec.schedule[j].date),diff));
   }
-  editing=null; persist(); renderSchedule(); renderTally();
+  editing=null; teamsLabels(rec); persist(); renderSchedule(); renderTally();
 }
 function markNotAttended(i){ const note=prompt('Label for this session:','Not attended'); if(note===null) return; rec.schedule[i].cancelled=true; rec.schedule[i].status=note||'Not attended'; persist(); renderSchedule(); renderTally(); }
 function reschedule(i){
   const s=rec.schedule[i]; const nd=prompt('New date (YYYY-MM-DD):',s.date); if(!nd) return; const nt=prompt('New time (HH:MM):',s.time==='TBD'?'':s.time); if(nt===null) return;
   s.cancelled=true; s.status='Rescheduled';
   rec.schedule.splice(i+1,0,{...s,cancelled:false,status:'',date:nd,time:nt||'TBD',changed:true});
-  persist(); renderSchedule(); renderTally();
+  teamsLabels(rec); persist(); renderSchedule(); renderTally();
 }
 
 // ---------- JSON handoff ----------
 function exportJSON(){ const b=new Blob([JSON.stringify(rec,null,2)],{type:'application/json'}); const a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=`QS-schedule-${(rec.participantName||'family').replace(/[^\w.-]+/g,'_')}.json`; a.click(); URL.revokeObjectURL(a.href); }
-function importJSON(ev){ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.comp||!Array.isArray(d.comp)) throw 0; all.push({...blankRec(),...d}); switchTo(all.length-1); persist(); }catch{ alert('Not a schedule file from this tool.'); } ev.target.value=''; }; r.readAsText(f); }
+function importJSON(ev){ const f=ev.target.files[0]; if(!f) return; const r=new FileReader(); r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.comp||!Array.isArray(d.comp)) throw 0; const nr={...blankRec(),...d}; teamsLabels(nr); all.push(nr); switchTo(all.length-1); persist(); }catch{ alert('Not a schedule file from this tool.'); } ev.target.value=''; }; r.readAsText(f); }
 
 // ---------- init ----------
 loadAll();
